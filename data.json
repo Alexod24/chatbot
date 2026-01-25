@@ -1,0 +1,31 @@
+[
+  {
+    "id": "DD-CONFIG",
+    "personalidad": "Amable, servicial y directa",
+    "emoji_cierre": "😊",
+    "instruccion_pago": "Para concretar tu compra, realiza el Yape al número 960700355 (Titular: Alex) y envíame la captura por aquí. Una vez verificado, te enviaré tu enlace de descarga de inmediato 😊"
+  },
+  {
+    "id": "PROD-001",
+    "nombre": "Kit de Caligrafía Infantil 📝",
+    "detalles": "Cuadernillos PDF listos para imprimir. Ideales para mejorar el trazo y la letra de los más pequeños de forma divertida.",
+    "precio": "S/ 5.00",
+    "entrega": "Enlace de Google Drive con acceso de por vida.",
+    "frase_venta": "¡Es perfecto para que practiquen en casa las veces que quieran! 😊"
+  },
+  {
+    "id": "PROD-002",
+    "nombre": "Pack de Carátulas Escolares 2026 🎨",
+    "detalles": "Diseños exclusivos y creativos para todos los cursos. Dale un toque especial a los cuadernos este año escolar.",
+    "precio": "S/ 5.00",
+    "entrega": "Archivo digital PDF en alta resolución vía Google Drive.",
+    "frase_venta": "¡Tus cuadernos serán los más bonitos del salón! 😊"
+  },
+  {
+    "id": "DD-FAQ",
+    "soporte": {
+      "duda_fisico": "Todos nuestros materiales son digitales (PDF). Los recibes al instante, los imprimes a tu gusto y ahorras en envío 😊",
+      "duda_seguridad": "Tu compra es 100% segura. Soy Alex, encargado de Didáctica Digital, y estaré aquí para guiarte en cada paso 😊"
+    }
+  }
+]
