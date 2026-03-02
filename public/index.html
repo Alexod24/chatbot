@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Multi-Tenant | Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <span class="logo-icon">🤖</span>
+          <h1>BotManager</h1>
+        </div>
+        <nav>
+          <a href="#" class="active">Dashboard</a>
+          <a href="#">Clientes</a>
+          <a href="#">Configuración</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header>
+          <div class="user-info">
+            <h2>Panel de Control</h2>
+            <p>Gestiona todas tus instancias de WhatsApp</p>
+          </div>
+          <button id="add-client-btn" class="btn-primary">
+            + Nuevo Cliente
+          </button>
+        </header>
+
+        <section id="clients-grid" class="clients-grid">
+          <!-- Las tarjetas de clientes se cargarán aquí dinámicamente -->
+          <div class="loading-state">Cargando clientes...</div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal para Nuevo Cliente -->
+    <div id="add-client-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-add-modal">&times;</span>
+            <h3>Nuevo Cliente</h3>
+            <form id="add-client-form">
+                <div class="form-group">
+                    <label for="tenant-name">Nombre del Negocio</label>
+                    <input type="text" id="tenant-name" placeholder="Ej: Zapatería Real" required>
+                </div>
+                <div class="form-group">
+                    <label for="tenant-instructions">Instrucciones para la IA</label>
+                    <textarea id="tenant-instructions" rows="4" placeholder="Ej: Actúa como un vendedor amable..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Crear Chatbot</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Sincronizar JSON -->
+    <div id="sync-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-sync-modal">&times;</span>
+            <h3>Sincronizar Base de Datos (JSON)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Pega el contenido de tu <code>data.json</code> para actualizar la personalidad y los productos.
+            </p>
+            <form id="sync-form">
+                <input type="hidden" id="sync-tenant-id">
+                <div class="form-group">
+                    <textarea id="sync-json-content" rows="12" placeholder='[ { "id": "CONFIG", ... }, { "nombre": "Producto", ... } ]' required style="font-family: monospace; font-size: 0.8rem;"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Sincronizar Ahora</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para QR -->
+    <div id="qr-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3>Escanea el Código QR</h3>
+        <p>
+          Abre WhatsApp en tu teléfono y escanea este código para vincular la
+          cuenta.
+        </p>
+        <div id="qr-container" class="qr-container">
+          <!-- El QR se generará aquí -->
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

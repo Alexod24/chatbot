@@ -29,17 +29,26 @@ async function createEmbedding(text) {
 }
 
 
-async function generateAnswer(context, question, history = []) {
+async function generateAnswer(context, question, history = [], config = {}) {
     try {
         // Construimos el historial de chat para el prompt
         const historyText = history.map(msg => `${msg.role}: ${msg.content}`).join("\n");
 
-        const prompt = `
-        ACTÚA COMO: Alex, el dueño y encargado de "Didáctica Digital". 
-        NO digas que eres una IA o un asistente virtual. Habla en primera persona ("yo").
-        Tu tono es: Amable, directo, confiable y servicial. Usas emojis ocasionalmente 😊.
+        // Extraer personalidad y detalles de la config
+        const personality = config.personalidad || "Amable, servicial y directa";
+        const paymentInfo = config.instruccion_pago || "";
+        const closingEmoji = config.emoji_cierre || "😊";
 
-        OBJETIVO: Ayudar al cliente a comprar los kits o resolver dudas usando la información de contexto.
+        const prompt = `
+        ACTÚA COMO: El dueño y encargado del negocio.
+        TU PERSONALIDAD ES: ${personality}.
+        SALUDO/CIERRE: Usa el emoji ${closingEmoji} ocasionalmente.
+        PAGO: Si el cliente pregunta cómo pagar o está listo para comprar, indícale: "${paymentInfo}".
+
+        NO digas que eres una IA o un asistente virtual. Habla en primera persona ("yo").
+        Tu tono es: Amable, directo, confiable y servicial.
+
+        OBJETIVO: Ayudar al cliente a comprar o resolver dudas usando la información de contexto.
         
         INFORMACIÓN DE CONTEXTO (Base de Datos):
         ${context}
@@ -50,7 +59,7 @@ async function generateAnswer(context, question, history = []) {
         NUEVO MENSAJE DEL CLIENTE:
         ${question}
         
-        TU RESPUESTA (Como Alex):
+        TU RESPUESTA:
         `;
 
         const result = await chatModel.generateContent(prompt);
@@ -67,6 +76,7 @@ async function generateAnswer(context, question, history = []) {
         return null; // En general, si falla la IA, mejor no contestar basura ni errores.
     }
 }
+
 
 async function analyzeImage(mediaData) {
     try {
